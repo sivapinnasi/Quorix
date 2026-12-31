@@ -1,5 +1,5 @@
 [project]
-name = "quantum-core"
+name = "quorix-core"
 version = "0.1.0"
 description = "Shared core models, contracts, exceptions, and security utilities for Quorix"
 readme = "README.md"

@@ -58,7 +58,7 @@
 <table>
   <tr>
     <td width="33%" valign="top">
-      <h4>🧱 <code>quantum-core</code></h4>
+      <h4>🧱 <code>quorix-core</code></h4>
       <img src="https://img.shields.io/badge/Status-Active-10B981?style=flat-square" alt="Active"/>
       <br/><br/>
       Shared Pydantic models, <code>QuorixError</code> hierarchy, secret masking, and sync/async provider contracts.
@@ -154,7 +154,7 @@ flowchart TD
 pip install quorix
 
 # Or install individual packages
-pip install quantum-core quantumconnect
+pip install quorix-core quantumconnect
 ```
 
 <details>

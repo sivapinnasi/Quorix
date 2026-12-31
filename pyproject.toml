@@ -9,7 +9,7 @@ authors = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "quantum-core>=0.1.0",
+    "quorix-core>=0.1.0",
     "quantumconnect>=0.1.0",
 ]
 
@@ -36,7 +36,7 @@ members = [
 ]
 
 [tool.uv.sources]
-quantum-core = { workspace = true }
+quorix-core = { workspace = true }
 quantumconnect = { workspace = true }
 
 [tool.ruff]
