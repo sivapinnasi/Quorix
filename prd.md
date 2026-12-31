@@ -241,10 +241,7 @@ Example:
 ```python
 from quantumconnect import QuantumClient
 
-client = QuantumClient(
-    provider="ojanvu",
-    api_key="YOUR_API_KEY"
-)
+client = QuantumClient(provider="ojanvu", api_key="YOUR_API_KEY")
 ```
 
 ### FR-QC-003: Hardware Discovery
@@ -290,7 +287,7 @@ capabilities = {
     "max_shots": None,
     "supports_mid_circuit_measurement": None,
     "supports_reset": None,
-    "supports_dynamic_circuits": None
+    "supports_dynamic_circuits": None,
 }
 ```
 
@@ -375,11 +372,7 @@ from qjob import JobManager
 
 manager = JobManager(client)
 
-job = manager.submit(
-    circuit=circuit,
-    backend="planck-2",
-    shots=1000
-)
+job = manager.submit(circuit=circuit, backend="planck-2", shots=1000)
 
 print(job.id)
 ```
@@ -948,10 +941,7 @@ from qjob import JobManager
 from qresults import ResultAnalyzer
 
 # Connect to hardware
-client = QuantumClient(
-    provider="ojanvu",
-    api_key="YOUR_API_KEY"
-)
+client = QuantumClient(provider="ojanvu", api_key="YOUR_API_KEY")
 
 # Select backend
 backend = client.get_backend("planck-2")
@@ -964,19 +954,12 @@ program = load_supported_program()
 
 # Compile
 compiler = Compiler()
-compiled = compiler.compile(
-    program,
-    backend=backend
-)
+compiled = compiler.compile(program, backend=backend)
 
 # Submit execution
 jobs = JobManager(client)
 
-job = jobs.submit(
-    circuit=compiled,
-    backend=backend,
-    shots=1000
-)
+job = jobs.submit(circuit=compiled, backend=backend, shots=1000)
 
 # Wait for completion
 result = job.result(timeout=300)
@@ -1000,15 +983,13 @@ import asyncio
 
 from quantumconnect import AsyncQuantumClient
 
-async def main():
-    async with AsyncQuantumClient(
-        provider="ojanvu",
-        api_key="YOUR_API_KEY"
-    ) as client:
 
+async def main():
+    async with AsyncQuantumClient(provider="ojanvu", api_key="YOUR_API_KEY") as client:
         backends = await client.backends()
 
         print(backends)
+
 
 asyncio.run(main())
 ```

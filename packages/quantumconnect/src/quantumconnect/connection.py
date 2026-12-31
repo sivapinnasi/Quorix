@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import httpx
 from quantum_core import (
@@ -71,3 +72,45 @@ def map_request_exception(exc: httpx.RequestError, *, provider: str) -> Exceptio
     if isinstance(exc, httpx.TimeoutException):
         return ProviderTimeoutError(f"[{provider}] Request timed out: {exc}")
     return ProviderError(f"[{provider}] Network error: {exc}")
+
+
+def sync_http_request(
+    client: httpx.Client,
+    method: str,
+    path: str,
+    *,
+    provider: str,
+    secret_to_mask: str | None = None,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    """Execute a synchronous HTTP request and map errors uniformly."""
+    try:
+        resp = client.request(method, path, **kwargs)
+    except httpx.RequestError as exc:
+        raise map_request_exception(exc, provider=provider) from exc
+    if resp.status_code >= 400:
+        raise map_http_error(resp, provider=provider, secret_to_mask=secret_to_mask)
+    if not resp.content:
+        return {}
+    return dict(resp.json())
+
+
+async def async_http_request(
+    client: httpx.AsyncClient,
+    method: str,
+    path: str,
+    *,
+    provider: str,
+    secret_to_mask: str | None = None,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    """Execute an asynchronous HTTP request and map errors uniformly."""
+    try:
+        resp = await client.request(method, path, **kwargs)
+    except httpx.RequestError as exc:
+        raise map_request_exception(exc, provider=provider) from exc
+    if resp.status_code >= 400:
+        raise map_http_error(resp, provider=provider, secret_to_mask=secret_to_mask)
+    if not resp.content:
+        return {}
+    return dict(resp.json())

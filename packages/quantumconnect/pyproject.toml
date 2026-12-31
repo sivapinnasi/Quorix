@@ -4,6 +4,9 @@ version = "0.1.0"
 description = "Hardware connectivity, provider registration, and capability discovery SDK for Quorix"
 readme = "README.md"
 license = { text = "Apache-2.0" }
+authors = [
+    { name = "Sivakumar Pinnasi", email = "sivakumar.pinnasi@cryptopix.in" },
+]
 requires-python = ">=3.10"
 dependencies = [
     "quantum-core>=0.1.0",

@@ -46,9 +46,7 @@ class ProviderRegistry:
         key = name.lower().strip()
         if key not in self._providers:
             available = ", ".join(sorted(self._providers)) or "none"
-            raise QuorixError(
-                f"Unknown provider '{name}'. Registered providers: {available}."
-            )
+            raise QuorixError(f"Unknown provider '{name}'. Registered providers: {available}.")
         return self._providers[key]
 
     def list_providers(self) -> list[str]:

@@ -137,9 +137,10 @@ flowchart TD
     QA --> CORE
 
     CORE --> OJANVU["OJANVU (photonic_cv)"]
-    CORE --> IBM["IBM Quantum (Planned)"]
-    CORE --> IONQ["IonQ (Planned)"]
-    CORE --> OTHER["Rigetti / Braket / Custom QPU"]
+    CORE --> IBM["IBM Quantum (superconducting)"]
+    CORE --> IONQ["IonQ (trapped_ion)"]
+    CORE --> RIGETTI["Rigetti QCS (superconducting)"]
+    CORE --> BRAKET["Amazon Braket (multi_arch)"]
 ```
 
 ---
@@ -211,9 +212,11 @@ asyncio.run(main())
 | Provider | Architecture | Status | Badge |
 |---|---|---|---|
 | **OJANVU** | `photonic_cv` (Planck 2) | Adapter & Mocked Suite Ready | ![P0](https://img.shields.io/badge/Priority-P0_Active-10B981?style=flat-square) |
+| **IBM Quantum** | Gate-based Superconducting | Adapter & Mocked Suite Ready | ![P1](https://img.shields.io/badge/Priority-P1_Active-10B981?style=flat-square) |
 | **Custom QPU** | Any (`ProviderAdapter`) | Public Contract Ready | ![P1](https://img.shields.io/badge/Priority-P1_Ready-0EA5E9?style=flat-square) |
-| **IBM Quantum** | Gate-based Superconducting | Planned | ![P1](https://img.shields.io/badge/Priority-P1_Planned-6366F1?style=flat-square) |
-| **IonQ / Rigetti / Braket** | Trapped-Ion / Multi-Arch | Planned | ![P2](https://img.shields.io/badge/Priority-P2_Planned-64748B?style=flat-square) |
+| **IonQ** | Trapped-Ion | Adapter & Mocked Suite Ready | ![P2](https://img.shields.io/badge/Priority-P2_Active-10B981?style=flat-square) |
+| **Rigetti QCS** | Gate-based Superconducting | Adapter & Mocked Suite Ready | ![P2](https://img.shields.io/badge/Priority-P2_Active-10B981?style=flat-square) |
+| **Amazon Braket** | Multi-Architecture | Adapter & Mocked Suite Ready | ![P2](https://img.shields.io/badge/Priority-P2_Active-10B981?style=flat-square) |
 
 ---
 
@@ -245,6 +248,22 @@ See [documentation/architecture.md](documentation/architecture.md) and [prd.md](
 
 ---
 
+## 👨‍💻 Author & Credits
+
+<table>
+  <tr>
+    <td>
+      <strong>Sivakumar Pinnasi</strong> (<code>@sivapinnasi</code>)<br/>
+      Creator &amp; Lead Maintainer of Quorix<br/>
+      📧 <a href="mailto:sivakumar.pinnasi@cryptopix.in">sivakumar.pinnasi@cryptopix.in</a> •
+      🐙 <a href="https://github.com/sivapinnasi">github.com/sivapinnasi</a>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 📄 License
 
 This project is open-source software licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for full details.
+Copyright © 2026 Sivakumar Pinnasi.
